@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>World Cup 2026 Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="World Cup 2026 Dashboard">
+        <span class="brand-mark">26</span>
+        <span>
+          <strong>WC26 Table</strong>
+          <small>USA - Canada - Mexico</small>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="Điều hướng chính">
+        <a href="#schedule">Lịch đấu</a>
+        <a href="#groups">Bảng đấu</a>
+        <a href="#knockout">Nhánh đấu</a>
+        <a href="#teams">Đội bóng</a>
+        <a href="#hosts">Chủ nhà</a>
+      </nav>
+    </header>
+
+    <main id="home">
+      <section class="hero">
+        <div class="hero-media" aria-hidden="true"></div>
+        <div class="hero-content">
+          <p class="eyebrow">FIFA World Cup 2026</p>
+          <h1>Hành trình 104 trận đấu tại Bắc Mỹ</h1>
+          <p class="hero-copy">
+            Theo dõi lịch thi đấu, bảng xếp hạng, trận đang đá và nhánh
+            knock-out bằng dữ liệu được cập nhật tự động.
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="#schedule">Xem lịch đấu</a>
+            <a class="button ghost" href="#groups">Theo dõi bảng</a>
+          </div>
+        </div>
+        <aside class="hero-panel" aria-label="Thông tin giải đấu">
+          <div>
+            <span>Đội tuyển</span>
+            <strong>48</strong>
+          </div>
+          <div>
+            <span>Trận đấu</span>
+            <strong>104</strong>
+          </div>
+          <div>
+            <span>Quốc gia chủ nhà</span>
+            <strong>3</strong>
+          </div>
+        </aside>
+      </section>
+
+      <section class="section stats-strip" aria-label="Thống kê nhanh">
+        <div>
+          <span>Khởi tranh</span>
+          <strong>11.06.2026</strong>
+        </div>
+        <div>
+          <span>Chung kết</span>
+          <strong>19.07.2026</strong>
+        </div>
+        <div>
+          <span>Thành phố</span>
+          <strong>16</strong>
+        </div>
+        <div>
+          <span>Vòng đấu</span>
+          <strong>Group - Final</strong>
+        </div>
+      </section>
+
+      <section class="section spotlight" aria-labelledby="spotlight-title">
+        <div class="section-heading">
+          <p class="eyebrow">Trận đáng chú ý</p>
+          <h2 id="spotlight-title">Trận đang đá và các trận sắp tới</h2>
+        </div>
+        <div class="spotlight-grid" id="spotlightGrid"></div>
+      </section>
+
+      <section class="section dashboard" id="schedule" aria-labelledby="schedule-title">
+        <div class="section-heading">
+          <p class="eyebrow">Lịch thi đấu</p>
+          <h2 id="schedule-title">Lọc theo vòng đấu và đội tuyển</h2>
+        </div>
+        <div class="toolbar">
+          <label>
+            <span>Vòng đấu</span>
+            <select id="roundFilter">
+              <option value="all">Tất cả</option>
+              <option value="Group Stage">Vòng bảng</option>
+              <option value="Round of 32">Vòng 32 đội</option>
+              <option value="Round of 16">Vòng 16 đội</option>
+              <option value="Quarter-finals">Tứ kết</option>
+              <option value="Semi-finals">Bán kết</option>
+              <option value="Final">Chung kết</option>
+            </select>
+          </label>
+          <div class="status-filter" id="statusFilter" aria-label="Lọc theo trạng thái trận đấu">
+            <span>Trạng thái</span>
+            <div class="status-filter-buttons">
+              <button class="active" type="button" data-status="all">Tất cả</button>
+              <button type="button" data-status="upcoming">Sắp diễn ra</button>
+              <button type="button" data-status="finished">Đã diễn ra</button>
+              <button type="button" data-status="live">Đang diễn ra</button>
+            </div>
+          </div>
+          <label>
+            <span>Tìm đội</span>
+            <input id="teamSearch" type="search" placeholder="Brazil, France..." />
+          </label>
+        </div>
+        <div class="match-list" id="matchList"></div>
+      </section>
+
+      <section class="section two-column" id="groups">
+        <div>
+          <div class="section-heading">
+            <p class="eyebrow">Bảng đấu</p>
+            <h2>Bảng xếp hạng tự động</h2>
+          </div>
+          <div class="group-tabs" id="groupTabs" aria-label="Chọn bảng đấu"></div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Đội</th>
+                  <th>Trận</th>
+                  <th>Thắng</th>
+                  <th>Hòa</th>
+                  <th>Thua</th>
+                  <th>HS</th>
+                  <th>Điểm</th>
+                </tr>
+              </thead>
+              <tbody id="groupTable"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <aside class="favorites-panel" aria-labelledby="favorites-title">
+          <div class="section-heading compact">
+            <p class="eyebrow">Theo dõi nhanh</p>
+            <h2 id="favorites-title">Đội yêu thích</h2>
+          </div>
+          <div class="favorite-picker" id="favoritePicker"></div>
+          <div class="favorite-output" id="favoriteOutput"></div>
+        </aside>
+      </section>
+
+      <section class="section knockout" id="knockout" aria-labelledby="knockout-title">
+        <div class="section-heading">
+          <p class="eyebrow">Knock-out</p>
+          <h2 id="knockout-title">Đường tới chung kết</h2>
+        </div>
+        <div class="bracket" id="bracket"></div>
+      </section>
+
+      <section class="section teams-section" id="teams" aria-labelledby="teams-title">
+        <div class="section-heading">
+          <p class="eyebrow">Đội bóng</p>
+          <h2 id="teams-title">Danh sách cầu thủ tham dự</h2>
+        </div>
+        <div class="team-browser">
+          <aside class="team-list-panel">
+            <label>
+              <span>Tìm đội</span>
+              <input id="teamRosterSearch" type="search" placeholder="Nhật Bản, Hàn Quốc..." />
+            </label>
+            <div class="team-roster-list" id="teamRosterList"></div>
+          </aside>
+          <div class="roster-panel">
+            <div class="roster-header" id="rosterHeader"></div>
+            <div class="roster-grid" id="rosterGrid"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section hosts" id="hosts" aria-labelledby="hosts-title">
+        <div class="section-heading">
+          <p class="eyebrow">Chủ nhà</p>
+          <h2 id="hosts-title">Ba quốc gia, một mùa hè bóng đá</h2>
+        </div>
+        <div class="host-grid">
+          <article class="host-card usa">
+            <span>United States</span>
+            <strong>11 thành phố</strong>
+          </article>
+          <article class="host-card canada">
+            <span>Canada</span>
+            <strong>2 thành phố</strong>
+          </article>
+          <article class="host-card mexico">
+            <span>Mexico</span>
+            <strong>3 thành phố</strong>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>World Cup 2026 responsive dashboard</span>
+      <span>Đang kết nối dữ liệu thời gian thực...</span>
+    </footer>
+
+    <div class="match-modal" id="matchModal" aria-hidden="true">
+      <div class="match-modal-backdrop" data-close-modal></div>
+      <section class="match-modal-panel" role="dialog" aria-modal="true" aria-labelledby="matchModalTitle">
+        <button class="match-modal-close" type="button" data-close-modal aria-label="Đóng">×</button>
+        <div id="matchModalContent"></div>
+      </section>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
